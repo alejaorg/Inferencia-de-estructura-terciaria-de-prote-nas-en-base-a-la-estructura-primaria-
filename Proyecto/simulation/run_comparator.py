@@ -7,12 +7,13 @@ src = os.path.abspath(os.path.join(BASE_DIR, '..', 'src'))
 sys.path.insert(0, src)
 
 
-from comparatorPDB import compare_structures
+from proteinfold.analysis import compare_structures
+from proteinfold.configuration import get_project_paths
 
 
-PROYECTO_DIR = os.path.abspath(os.path.join(BASE_DIR, '..'))  
-GENERATED_DATA_DIR     = os.path.join(PROYECTO_DIR, 'generated_data')
-GROUND_DATA_DIR     = os.path.join(PROYECTO_DIR, 'ground_truth')
+paths = get_project_paths()
+GENERATED_DATA_DIR = paths.generated
+GROUND_DATA_DIR = paths.ground_truth
      
 
 compare_structures(os.path.join(GENERATED_DATA_DIR, "Crambin"), os.path.join(GROUND_DATA_DIR, "1CRN.pdb"))

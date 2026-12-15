@@ -8,11 +8,12 @@ import csv
 
 # ── Rutas ─────────────────────────────────────────────────────────────────────
 BASE_DIR     = os.path.dirname(os.path.abspath(__file__))
-PROYECTO_DIR = os.path.abspath(os.path.join(BASE_DIR, '..'))
-SRC_DIR      = os.path.join(PROYECTO_DIR, 'src')
-GEN_DIR      = os.path.join(PROYECTO_DIR, 'generated_data')
-GT_DIR       = os.path.join(PROYECTO_DIR, 'ground_truth')
-PROTEINS_TXT = os.path.join(GT_DIR, 'proteinas_reales.txt')
+paths        = get_project_paths()
+PROYECTO_DIR = str(paths.root)
+SRC_DIR      = str(paths.src)
+GEN_DIR      = str(paths.generated)
+GT_DIR       = str(paths.ground_truth)
+PROTEINS_TXT = str(paths.protein_list)
 
 sys.path.insert(0, SRC_DIR)
 
@@ -20,17 +21,20 @@ os.makedirs(GEN_DIR, exist_ok=True)
 os.makedirs(GT_DIR,  exist_ok=True)
 
 # ── Imports del proyecto ──────────────────────────────────────────────────────
-from protein      import Protein
-from energy       import Energy
-from energyModel  import EnergyModel
-from annealing    import Annealing
-from proteinParser import export_pdb
-from comparatorPDB   import compare_structures
+from proteinfold.models import Protein
+from proteinfold.energy import Energy, EnergyModel
+from proteinfold.optimization import Annealing
+from proteinfold.io import export_pdb
+from proteinfold.analysis import compare_structures
+from proteinfold.configuration import get_project_paths
+from proteinfold.configuration import PipelineConfig
 
 # Configuración del annealing
 T0    = 10.0
 ALPHA = 0.995
 STEPS = 1000
+SEED = 12345
+PIPELINE_CONFIG = PipelineConfig()
 
 # Leer proteínas del txt
 def load_proteins(path):
@@ -70,7 +74,13 @@ def download_pdb(pdb_code, dest_path):
 def generate_structure(seq, out_path_noext):
     model        = EnergyModel()
     e            = Energy(model)
-    optimization = Annealing(e, T0=T0, alpha=ALPHA, steps=STEPS)
+    optimization = Annealing(
+        e,
+        T0=T0,
+        alpha=ALPHA,
+        steps=STEPS,
+        seed=SEED,
+    )
 
     p = Protein(seq)
     p.init_random_structure()

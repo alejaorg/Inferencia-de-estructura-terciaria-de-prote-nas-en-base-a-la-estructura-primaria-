@@ -1,25 +1,6 @@
-from Bio.PDB import PDBParser
 import numpy as np
-
-def parse_pdb_atoms(filepath, atom_name=None):
-    parser = PDBParser(QUIET=True)
-    structure = parser.get_structure("protein", filepath)
-
-    atoms = []
-    for model in structure:
-        for chain in model:
-            for residue in chain:
-                for atom in residue:
-                    if atom_name is None or atom.name == atom_name:
-                        atoms.append((
-                            residue.get_id()[1],  # índice del residuo
-                            atom.name,
-                            atom.get_vector().get_array()
-                        ))
-        break  
-
-    return atoms
-
+from pdb_io import parse_pdb_atoms
+from comparison_result import ComparisonResult
 
 def align_coords(coords_mobile, coords_ref):
     """
@@ -86,3 +67,28 @@ def compare_structures(generated_path, reference_path):
     print(f"   Similarity        : {similarity}%")
 
     return rmsd, similarity
+
+
+def compare_structures_typed(generated_path, reference_path):
+    gen_atoms = parse_pdb_atoms(generated_path)
+    ref_atoms = parse_pdb_atoms(reference_path)
+
+    gen_dict = {(r, a): c for r, a, c in gen_atoms}
+    ref_dict = {(r, a): c for r, a, c in ref_atoms}
+    common_keys = sorted(set(gen_dict.keys()) & set(ref_dict.keys()))
+
+    coords_gen = np.array([gen_dict[k] for k in common_keys])
+    coords_ref = np.array([ref_dict[k] for k in common_keys])
+
+    if len(common_keys) == 0:
+        raise ValueError("No hay átomos comunes para comparar")
+
+    coords_aligned = align_coords(coords_gen, coords_ref)
+    rmsd = calculate_rmsd(coords_aligned, coords_ref)
+    similarity = rmsd_to_similarity(rmsd)
+
+    return ComparisonResult(
+        rmsd=rmsd,
+        similarity=similarity,
+        compared_atoms=len(common_keys),
+    )

@@ -1,10 +1,20 @@
 
 class EnergyModel:
     
-    def __init__(self):
+    def __init__(self, config=None):
         
-        self.bond_k = 100.0
-        self.ca_distance = 3.8
+        if config is not None:
+            self.bond_k = config.bond_k
+            self.ca_distance = config.ca_distance
+            self.sigma = config.sigma
+            self.epsilon = config.epsilon
+            self.hydrophobic_k = config.hydrophobic_k
+        else:
+            self.bond_k = 100.0
+            self.ca_distance = 3.8
+            self.sigma = 6.5
+            self.epsilon = 2.0
+            self.hydrophobic_k = 1.0
         
         self.local_terms = {
             2: {"d0": 5.5, "k": 5.0},
@@ -12,12 +22,6 @@ class EnergyModel:
             4: {"d0": 6.4, "k": 3.0} 
         }
         
-        self.sigma = 6.5
-        self.epsilon = 2.0
-        
-        
-        self.hydrophobic_k = 1.0
-
         self.hydrophobic_scale = {
             # highly hydrophobic
             "VAL": 1.0,
@@ -51,9 +55,18 @@ class EnergyModel:
         }
         
         #weights
-        self.weights = {
-            "bond": 1.0,
-            "local": 0.8,
-            "non_local": 1.2,
-            "hydrophobic": 0.5
-        }
+        if config is not None:
+            weights = config.weights
+            self.weights = {
+                "bond": weights.bond,
+                "local": weights.local,
+                "non_local": weights.non_local,
+                "hydrophobic": weights.hydrophobic,
+            }
+        else:
+            self.weights = {
+                "bond": 1.0,
+                "local": 0.8,
+                "non_local": 1.2,
+                "hydrophobic": 0.5
+            }

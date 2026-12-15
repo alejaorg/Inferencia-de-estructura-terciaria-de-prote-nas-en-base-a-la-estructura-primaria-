@@ -1,0 +1,18 @@
+[annealing]
+temperature = 10.0
+alpha = 0.995
+steps = 1000
+stuck_threshold = 150
+
+[energy]
+bond_k = 100.0
+ca_distance = 3.8
+sigma = 6.5
+epsilon = 2.0
+hydrophobic_k = 1.0
+
+[energy.weights]
+bond = 1.0
+local = 0.8
+non_local = 1.2
+hydrophobic = 0.5

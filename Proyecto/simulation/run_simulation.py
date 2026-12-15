@@ -5,31 +5,31 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 src = os.path.abspath(os.path.join(BASE_DIR, '..', 'src'))
 sys.path.insert(0, src)
 
-from protein import *
-from energy import *
-from energyModel import *
-from annealing import *
-from proteinParser import export_pdb
+from proteinfold.models import Protein
+from proteinfold.energy import Energy, EnergyModel
+from proteinfold.optimization import Annealing
+from proteinfold.io import export_pdb
+from proteinfold.configuration import get_project_paths
 
 import time
 
 start = time.time()
 
-p = Protein("MQIFVKTLTGKTITLEVEPSDTIENVKAKIQDKEGIPPDQQRLIFAGKQLEDGRTLSDYNIQKESTLHLVLRLRGG")
+p = Protein("FVNQHLCGSHLVEALYLVCGERGFFYTPKT")
 p.init_random_structure()
         
 model = EnergyModel()   
 e = Energy(model)
 energy = e.getEnergies(p)
-optimization = Annealing(e, T0=10.0, alpha=0.995, steps=1500)
+optimization = Annealing(e, T0=10.0, alpha=0.995, steps=1500, seed=12345)
 best_p, best_E, history = optimization.run(p)
 
 print("\n=== FINAL RESULT ===")
 
-PROYECTO_DIR = os.path.abspath(os.path.join(BASE_DIR, '..'))  
-DATA_DIR     = os.path.join(PROYECTO_DIR, 'generated_data')            
+paths = get_project_paths()
+DATA_DIR = paths.generated
 
-export_pdb(best_p, "prueba")
+export_pdb(best_p, "prueba_cadenaB_insulina_presentacion", paths.data)
 print(f"Total time: {time.time() - start:.2f}s")
 
 

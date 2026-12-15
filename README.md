@@ -6,6 +6,22 @@ Un código realizado en python como práctica final de la asignatura de Bioinfor
 Dependencias del proyecto: 
     numpy, matplotlib, mpl_toolkits, os, itertools, random, copy, sys
 
+Arquitectura del paquete:
+
+    Proyecto/src/proteinfold/
+    ├── models/          Atom, Residue y Protein
+    ├── geometry/        Construcción geométrica y choques
+    ├── data/            Tablas y datos geométricos
+    ├── energy/          Modelo y términos energéticos
+    ├── optimization/    Annealing y perturbaciones
+    ├── io/              Lectura y escritura PDB
+    ├── analysis/        Kabsch, RMSD y comparaciones
+    ├── visualization/   Visualización 3D
+    ├── configuration/   Configuración y rutas
+    ├── pipeline/        Ejecución por lotes
+    ├── cli/             Interfaz de línea de comandos
+    └── api.py           API pública para construir y comparar
+
 Estructura de carpetas esperada en el proyecto:
 
     Proyecto/

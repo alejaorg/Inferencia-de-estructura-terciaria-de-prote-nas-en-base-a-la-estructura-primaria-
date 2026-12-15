@@ -7,11 +7,12 @@ src = os.path.abspath(os.path.join(BASE_DIR, '..', 'src'))
 sys.path.insert(0, src)
 
 
-from proteinViewer import ProteinViewer
+from proteinfold.visualization import ProteinViewer
+from proteinfold.configuration import get_project_paths
 
 
-PROYECTO_DIR = os.path.abspath(os.path.join(BASE_DIR, '..'))  
-DATA_DIR     = os.path.join(PROYECTO_DIR, 'generated_data')     
+paths = get_project_paths()
+DATA_DIR = paths.generated
 
 viewer = ProteinViewer(os.path.join(DATA_DIR, "Crambin"))
 viewer.show(style="full", color_by="residue")

@@ -106,14 +106,14 @@ class Annealing:
             
     def rotate_phi(self, protein, i):
         
-        delta = np.radians(random.uniform(-20, 20)) * (self.T / 10)
+        delta = random.uniform(-20, 20) * (self.T / 10)
         
         self.rotate_backbone(protein, i, delta_phi=delta, delta_psi=0)
     
     
     def rotate_psi(self, protein, i):
         
-        delta = np.radians(random.uniform(-20, 20)) * (self.T / 10)
+        delta = random.uniform(-20, 20) * (self.T / 10)
         
         self.rotate_backbone(protein, i, delta_phi=0, delta_psi=delta)
             

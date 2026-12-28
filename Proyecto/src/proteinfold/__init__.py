@@ -5,7 +5,7 @@ from .configuration import (
     EnergyWeights,
     PipelineConfig,
 )
-from .optimization import Annealing
+from .optimization import Annealing, EvolutionaryAlgorithm, Individual
 from .energy import Energy, EnergyModel
 from .io import export_pdb, parse_pdb_atoms
 from .analysis import (
@@ -24,6 +24,8 @@ __all__ = [
     "EnergyWeights",
     "PipelineConfig",
     "Annealing",
+    "EvolutionaryAlgorithm",
+    "Individual",
     "Energy",
     "EnergyModel",
     "export_pdb",

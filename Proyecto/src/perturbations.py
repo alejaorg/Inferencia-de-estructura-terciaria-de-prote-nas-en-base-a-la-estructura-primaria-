@@ -17,12 +17,12 @@ def perturb(protein, temperature, try_build_sidechain):
 
 
 def rotate_phi(protein, i, temperature):
-    delta = np.radians(random.uniform(-20, 20)) * (temperature / 10)
+    delta = random.uniform(-20, 20) * (temperature / 10)
     rotate_backbone(protein, i, delta_phi=delta, delta_psi=0)
 
 
 def rotate_psi(protein, i, temperature):
-    delta = np.radians(random.uniform(-20, 20)) * (temperature / 10)
+    delta = random.uniform(-20, 20) * (temperature / 10)
     rotate_backbone(protein, i, delta_phi=0, delta_psi=delta)
 
 

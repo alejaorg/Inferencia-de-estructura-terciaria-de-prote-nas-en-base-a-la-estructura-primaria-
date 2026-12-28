@@ -6,6 +6,15 @@ import urllib.request
 import time
 import csv
 
+# ── Imports del proyecto ──────────────────────────────────────────────────────
+from proteinfold.models import Protein
+from proteinfold.energy import Energy, EnergyModel
+from proteinfold.optimization import Annealing
+from proteinfold.io import export_pdb
+from proteinfold.analysis import compare_structures
+from proteinfold.configuration import get_project_paths
+from proteinfold.configuration import PipelineConfig
+
 # ── Rutas ─────────────────────────────────────────────────────────────────────
 BASE_DIR     = os.path.dirname(os.path.abspath(__file__))
 paths        = get_project_paths()
@@ -19,15 +28,6 @@ sys.path.insert(0, SRC_DIR)
 
 os.makedirs(GEN_DIR, exist_ok=True)
 os.makedirs(GT_DIR,  exist_ok=True)
-
-# ── Imports del proyecto ──────────────────────────────────────────────────────
-from proteinfold.models import Protein
-from proteinfold.energy import Energy, EnergyModel
-from proteinfold.optimization import Annealing
-from proteinfold.io import export_pdb
-from proteinfold.analysis import compare_structures
-from proteinfold.configuration import get_project_paths
-from proteinfold.configuration import PipelineConfig
 
 # Configuración del annealing
 T0    = 10.0

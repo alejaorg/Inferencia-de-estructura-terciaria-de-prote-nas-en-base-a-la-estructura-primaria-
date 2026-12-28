@@ -694,7 +694,10 @@ def build_residue_clashes(residue, built, previous, max_backbone=50):
     return new_previous, False, "failed"
 
 
-def init_random_structure(protein):
+def initialize_first_residue(protein):
+    if not protein.residues:
+        raise ValueError("La proteína debe contener al menos un residuo")
+
     N = np.array([0.0, 0.0, 0.0])
     CA = np.array([
         BOND_LENGTHS[("N", "CA")],
@@ -723,8 +726,11 @@ def init_random_structure(protein):
     protein.residues[0].get_atom("O").set_coor(O)
 
     try_build_sidechain(protein.residues[0], [])
-    built_residues = [protein.residues[0]]
-    previous = [N, CA, C]
+    return [N, CA, C], [protein.residues[0]]
+
+
+def init_random_structure(protein):
+    previous, built_residues = initialize_first_residue(protein)
 
     for residue in protein.residues[1:]:
         previous, success, level = build_residue_clashes(
